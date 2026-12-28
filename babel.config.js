@@ -12,7 +12,7 @@ const config = {
     ['@babel/preset-react', { runtime: 'automatic' }],
   ],
   plugins: [
-    ['relay', { compat: true, schema: 'data/schema.json' }],
+    'relay',
     '@babel/plugin-transform-runtime',
   ],
   sourceType: 'unambiguous',

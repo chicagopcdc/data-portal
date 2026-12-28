@@ -1,6 +1,6 @@
 {
   "name": "@pcdc/windmill",
-  "version": "1.57.0",
+  "version": "1.58.0",
   "description": "PCDC Data Portal",
   "dependencies": {
     "@adobe/react-spectrum": "^3.46.1",
@@ -21,7 +21,7 @@
     "acorn": "^8.16.0",
     "autoprefixer": "^10.4.24",
     "babel-loader": "^9.2.1",
-    "babel-plugin-relay": "^12.0.0",
+    "babel-plugin-relay": "^21.0.1",
     "compression-webpack-plugin": "^12.0.0",
     "core-js": "^3.48.0",
     "css-loader": "^6.11.0",
@@ -39,8 +39,8 @@
     "flat": "^5.0.2",
     "formik": "^2.4.9",
     "fuse.js": "^6.6.2",
-    "graphiql": "^1.11.5",
-    "graphql": "^15.10.1",
+    "graphiql": "^6.1.2",
+    "graphql": "^16.15.0",
     "graphql-ws": "^5.16.2",
     "html-webpack-plugin": "^5.6.6",
     "jszip": "^3.10.1",
@@ -57,24 +57,24 @@
     "punycode": "^2.3.1",
     "rc-slider": "^10.6.2",
     "rc-tooltip": "^6.4.0",
-    "react": "^17.0.2",
+    "react": "^18.3.1",
     "react-ace": "^10.1.0",
     "react-aria-components": "^1.15.1",
-    "react-dom": "^17.0.2",
+    "react-dom": "^18.3.1",
     "react-ga4": "^2.1.0",
     "react-helmet": "^6.1.0",
     "react-innertext": "^1.1.5",
     "react-redux": "^8.1.3",
-    "react-relay": "^12.0.0",
+    "react-relay": "^21.0.1",
     "react-resize-detector": "^7.1.2",
-    "react-router-dom": "^6.30.1",
+    "react-router-dom": "^7.18.8",
     "react-select": "^5.10.2",
     "react-select-async-paginate": "^0.7.11",
     "react-switch": "^7.1.0",
     "react-table": "^7.8.0",
     "recharts": "^2.15.4",
-    "relay-compiler": "^12.0.0",
-    "relay-runtime": "^12.0.0",
+    "relay-compiler": "^21.0.1",
+    "relay-runtime": "^21.0.1",
     "selenium-webdriver": "^4.41.0",
     "string-similarity": "^4.0.4",
     "style-loader": "^3.3.4",
@@ -84,13 +84,14 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.28.6",
-    "@pmmmwh/react-refresh-webpack-plugin": "^0.5.17",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@storybook/addon-docs": "^10.6.1",
     "@storybook/addon-onboarding": "^10.6.1",
     "@storybook/addon-webpack5-compiler-swc": "^4.0.3",
     "@storybook/react-webpack5": "^10.6.1",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^12.1.5",
+    "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.1",
     "@types/jest": "^29.5.14",
     "@types/react": "^18.3.24",
@@ -106,11 +107,11 @@
     "jest-environment-jsdom": "^29.7.0",
     "jest-fetch-mock": "^3.0.3",
     "prettier": "^3.8.1",
-    "react-refresh": "^0.13.0",
-    "react-test-renderer": "^17.0.2",
+    "react-refresh": "^0.17.0",
+    "react-test-renderer": "^18.3.1",
     "storybook": "^10.6.1",
     "stylelint": "^14.16.1",
-    "webpack-dev-server": "^5.2.6"
+    "webpack-dev-server": "^6.4.1"
   },
   "jest": {
     "automock": false,
@@ -129,7 +130,7 @@
   },
   "scripts": {
     "test": "jest",
-    "relay": "node ./data/getGqlHelper.js && relay-compiler --verbose --src src --exclude '**/generated/**' --schema ./data/schema.json --extensions js jsx",
+    "relay": "node ./data/getGqlHelper.js && relay-compiler",
     "schema": "node ./data/getSchema",
     "params": "node ./data/getConfigParams",
     "eslint": "./node_modules/.bin/eslint --ext js --ext jsx --ignore-pattern '**/__generated__/**' --ignore-pattern '**/*.min.js' --ignore-pattern '**/setupJest.js' --ignore-pattern '**/gqlHelper.js' --fix src data",
@@ -156,6 +157,7 @@
   "overrides": {
     "fork-ts-checker-webpack-plugin": {
       "minimatch": "^11.0.9"
-    }
+    },
+    "dompurify": "^3.5.2"
   }
 }

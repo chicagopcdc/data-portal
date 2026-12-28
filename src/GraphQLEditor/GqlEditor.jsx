@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import GraphiQL from 'graphiql';
+import { GraphiQL } from 'graphiql';
 import PropTypes from 'prop-types';
 import Button from '../gen3-ui-component/components/Button';
 import Spinner from '../components/Spinner';
 import { headers, graphqlPath, guppyGraphQLUrl } from '../localconf';
 import './GqlEditor.css';
-import 'graphiql/graphiql.css';
+import 'graphiql/style.css';
 
 /** @typedef {import('graphiql').Fetcher} GraphiQLFetcher */
 /** @typedef {import('graphql').GraphQLSchema} GraphQLSchema */
@@ -109,9 +109,9 @@ function GqlEditor({ guppySchema, schema }) {
       </div>
       <GraphiQL
         fetcher={options[currentIndex].fetcher}
-        query={parameters.query}
+        initialQuery={parameters.query}
         schema={options[currentIndex].schema}
-        variables={parameters.variables}
+        initialVariables={parameters.variables}
         onEditQuery={editQuery}
         onEditVariables={editVariables}
         storage={window.sessionStorage}

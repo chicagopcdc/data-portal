@@ -1,4 +1,4 @@
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import {
   faAnchor,
@@ -35,11 +35,10 @@ library.add(
   faUser
 );
 
-render(
+createRoot(document.getElementById('root')).render(
   <Provider store={store}>
     <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
-  </Provider>,
-  document.getElementById('root')
+  </Provider>
 );

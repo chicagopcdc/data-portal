@@ -4,6 +4,10 @@ import { faAngleUp, faAngleDown, faTriangleExclamation } from '@fortawesome/free
 import jestFetchMock from 'jest-fetch-mock'
 import '@testing-library/jest-dom'
 import crypto from 'crypto'
+import { TextEncoder, TextDecoder } from 'util'
+
+// react-router 7 requires TextEncoder/TextDecoder, which jsdom does not provide
+Object.assign(global, { TextEncoder, TextDecoder })
 
 jestFetchMock.enableMocks()
 
